@@ -9,7 +9,7 @@
 // Google 시트 연결 방법은 README.md 의 "Google 시트 연결하기" 를 보세요.
 
 // ▼▼▼ Apps Script 를 배포하고 받은 "웹 앱 URL" 을 따옴표 안에 붙여넣기 ▼▼▼
-const SCRIPT_URL = "";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzSXXK9Y1KjKdB45sYwsgdm_1yR-MN4Qi7lLIAH2LdO6ZEZbR7HVkFy7jyHqz5_iGuC/exec";
 // ▲▲▲ 예) "https://script.google.com/macros/s/AKfy.../exec" ▲▲▲
 
 
