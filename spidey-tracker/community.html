@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>스파이디 트래커 - 커뮤니티</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== 맨 위: 제목과 메뉴 (index.html 과 똑같음) ===== -->
+  <header class="top-bar">
+    <h1 class="logo">🕷 SPIDEY TRACKER</h1>
+    <nav class="menu">
+      <a href="index.html" class="btn btn-green">지도</a>
+      <a href="community.html" class="btn btn-orange active">커뮤니티</a>
+    </nav>
+  </header>
+
+  <main class="device community">
+
+    <!-- 글쓰기 폼 -->
+    <section class="panel">
+      <h2 class="panel-title">새 글 쓰기</h2>
+      <form id="post-form">
+        <label for="nickname">닉네임</label>
+        <input type="text" id="nickname" placeholder="예) 퀸즈의 네드" required>
+
+        <label for="title">제목</label>
+        <input type="text" id="title" placeholder="제목을 입력하세요" required>
+
+        <label for="body">내용</label>
+        <textarea id="body" rows="4" placeholder="자유롭게 이야기해요" required></textarea>
+
+        <button type="submit" class="btn btn-salmon big">글 올리기</button>
+      </form>
+    </section>
+
+    <!-- 게시글 목록: JavaScript 가 이 안에 게시글을 채워 넣음 -->
+    <section class="panel">
+      <h2 class="panel-title">게시판</h2>
+      <div id="post-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">과제용 팬 프로젝트 · 모든 목격 정보는 가상입니다</footer>
+
+  <script src="community.js"></script>
+</body>
+</html>

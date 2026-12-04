@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <!-- 휴대폰에서도 화면 크기에 맞게 보이도록 하는 설정 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>스파이디 트래커 - 지도</title>
+
+  <!-- 픽셀 느낌의 한글 폰트 (갈무리) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+  <!-- 우리가 직접 만든 CSS (항상 마지막에 불러와야 위의 스타일을 덮어쓸 수 있음) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== 맨 위: 제목과 메뉴 ===== -->
+  <header class="top-bar">
+    <h1 class="logo">🕷 SPIDEY TRACKER</h1>
+    <nav class="menu">
+      <a href="index.html" class="btn btn-green active">지도</a>
+      <a href="community.html" class="btn btn-orange">커뮤니티</a>
+    </nav>
+  </header>
+
+  <!-- ===== 가운데: 지도 + 제보 폼 ===== -->
+  <main class="device">
+
+    <!-- 왼쪽: 지도 영역 -->
+    <section class="map-area">
+      <!-- 목격 횟수를 보여주는 작은 계기판 -->
+      <div class="counter">
+        목격 수 <span id="count">0000000</span>
+      </div>
+      <!-- 새 목격이 있으면 위에서 내려오는 알림 배너 (평소엔 숨어 있음) -->
+      <div id="alert-banner" class="alert-banner">
+        <div class="banner-eyes">👀</div>
+        <div>
+          <div class="banner-title">근처에서 스파이디 목격!</div>
+          <div class="banner-place">📍 <span id="banner-place"></span></div>
+        </div>
+      </div>
+      <!-- Google 지도가 이 div 안에 그려짐 -->
+      <div id="map"></div>
+      <p class="hint">💡 지도를 클릭하면 제보할 위치가 선택돼요</p>
+    </section>
+
+    <!-- 오른쪽: 목격 제보 폼 -->
+    <section class="panel">
+      <h2 class="panel-title">목격 제보하기</h2>
+
+      <form id="report-form">
+        <label>위치 (지도를 클릭하세요)</label>
+        <input type="text" id="position" placeholder="아직 선택 안 됨" readonly>
+
+        <label for="place">장소 이름</label>
+        <input type="text" id="place" placeholder="예) 남산타워 근처" required>
+
+        <label for="date">날짜</label>
+        <input type="date" id="date" required>
+
+        <label for="content">내용</label>
+        <textarea id="content" rows="4" placeholder="무엇을 봤는지 적어주세요" required></textarea>
+
+        <label for="photo">사진 (선택)</label>
+        <input type="file" id="photo" accept="image/*">
+        <!-- 고른 사진을 미리 보여주는 곳 -->
+        <img id="preview" class="preview" alt="">
+
+        <button type="submit" class="btn btn-salmon big">제보하기!</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">과제용 팬 프로젝트 · 모든 목격 정보는 가상입니다</footer>
+
+  <!-- 우리가 만든 JavaScript (Google 지도보다 먼저 불러와야 initMap 함수를 찾을 수 있음) -->
+  <script src="map.js"></script>
+
+  <!-- Google 지도 불러오기
+       ★★★ 아래 주소의 YOUR_API_KEY 부분을 내가 발급받은 API 키로 바꿔주세요 ★★★
+       callback=initMap : 다 불러오면 map.js 의 initMap 함수를 실행해 달라는 뜻
+       language=ko      : 지도 글자를 한국어로 -->
+  <script async
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCu-TOeupSX-vG7RXJFvTEi1LnTh_WyxKY&callback=initMap&language=ko&loading=async">
+  </script>
+</body>
+</html>

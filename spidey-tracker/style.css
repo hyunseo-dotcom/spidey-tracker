@@ -1,0 +1,414 @@
+/* =========================================================
+   스파이디 트래커 - 공통 스타일
+   (index.html 과 community.html 이 같이 사용함)
+   ========================================================= */
+
+/* ----- 1. 자주 쓰는 색을 변수로 저장 -----
+   var(--이름) 으로 꺼내 쓸 수 있어서, 색을 바꾸고 싶으면 여기만 고치면 됨 */
+:root {
+  --sky: #4fb4f0;      /* 기기 테두리 하늘색 */
+  --navy: #0f1d4a;     /* 가장 어두운 남색 (외곽선) */
+  --deep: #1b2f73;     /* 패널 배경 남색 */
+  --cream: #fff1d6;    /* 입력칸 배경 */
+  --green: #6ad68f;    /* 초록 버튼 */
+  --orange: #ffb86b;   /* 주황 버튼 */
+  --salmon: #ff7f7f;   /* 분홍빛 빨강 버튼 */
+  --text: #0f1d4a;
+}
+
+/* ----- 2. 기본 설정 ----- */
+* {
+  box-sizing: border-box; /* 테두리와 여백을 너비 안에 포함해서 계산 */
+}
+
+body {
+  margin: 0;
+  /* 갈무리 = 한글이 되는 픽셀 폰트 */
+  font-family: "Galmuri11", monospace;
+  color: var(--text);
+  /* 작은 점 무늬 배경: 그라디언트로 점을 찍고 16px 간격으로 반복 */
+  background-color: #10204f;
+  background-image: radial-gradient(#22398a 2px, transparent 2px);
+  background-size: 16px 16px;
+  min-height: 100vh;
+}
+
+/* ----- 3. 맨 위 제목 줄 ----- */
+.top-bar {
+  display: flex;                  /* 제목과 메뉴를 가로로 나란히 */
+  justify-content: space-between; /* 양쪽 끝으로 벌리기 */
+  align-items: center;
+  flex-wrap: wrap;                /* 화면이 좁으면 다음 줄로 */
+  gap: 12px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 16px 8px;
+}
+
+.logo {
+  margin: 0;
+  font-family: "Galmuri11", monospace;
+  font-weight: bold;
+  font-size: 28px;
+  color: var(--cream);
+  letter-spacing: 2px;
+  /* 그림자를 딱딱하게(번짐 0) 주면 픽셀 느낌이 남 */
+  text-shadow: 3px 3px 0 var(--salmon), 6px 6px 0 var(--navy);
+}
+
+.menu {
+  display: flex;
+  gap: 10px;
+}
+
+/* ----- 4. 픽셀 버튼 -----
+   핵심: border 는 굵고 진하게, box-shadow 는 번짐 없이 아래로만 → 눌리는 버튼 느낌 */
+.btn {
+  display: inline-block;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: bold;
+  color: var(--navy);
+  text-decoration: none; /* a 태그 밑줄 없애기 */
+  padding: 8px 16px;
+  border: 3px solid var(--navy);
+  border-radius: 6px;
+  box-shadow: 0 4px 0 var(--navy);
+  cursor: pointer;
+  white-space: nowrap; /* 버튼 글자가 두 줄로 꺾이지 않게 */
+}
+
+/* 마우스를 올렸을 때 살짝 밝게 */
+.btn:hover {
+  filter: brightness(1.1);
+}
+
+/* 누르는 순간: 버튼을 아래로 내리고 그림자를 없애서 '꾹' 눌린 느낌 */
+.btn:active {
+  transform: translateY(4px);
+  box-shadow: none;
+}
+
+.btn-green  { background: var(--green); }
+.btn-orange { background: var(--orange); }
+.btn-salmon { background: var(--salmon); }
+
+/* 지금 보고 있는 페이지의 메뉴 버튼 */
+.btn.active {
+  outline: 3px dashed var(--cream);
+  outline-offset: 3px;
+}
+
+.btn.big {
+  width: 100%;
+  font-size: 18px;
+  padding: 12px;
+  margin-top: 16px;
+}
+
+.btn.small {
+  font-size: 13px;
+  padding: 4px 10px;
+  border-width: 2px;
+  box-shadow: 0 3px 0 var(--navy);
+}
+
+/* ----- 5. 기기(태블릿) 모양 틀 ----- */
+.device {
+  max-width: 1100px;
+  margin: 12px auto;
+  padding: 16px;
+  background: var(--sky);
+  border: 4px solid var(--navy);
+  border-radius: 18px;
+  box-shadow: 0 8px 0 var(--navy);
+  /* 그리드: 왼쪽(지도)은 넓게 2칸, 오른쪽(폼)은 1칸 */
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+}
+
+/* 커뮤니티 페이지는 왼쪽 폼 1칸, 오른쪽 목록 2칸 */
+.device.community {
+  grid-template-columns: 1fr 2fr;
+}
+
+/* 화면이 좁을 때(휴대폰)는 한 줄에 하나씩 */
+@media (max-width: 800px) {
+  .device,
+  .device.community {
+    grid-template-columns: 1fr;
+    margin: 12px 16px;
+  }
+  .logo { font-size: 22px; }
+  #map { height: 380px; } /* 휴대폰에서는 지도를 조금 낮게 */
+}
+
+/* ----- 6. 지도 영역 ----- */
+.map-area {
+  position: relative; /* 안쪽 계기판을 지도 위에 띄우기 위한 기준점 */
+  overflow: hidden;   /* 숨어 있는 알림 배너가 지도 칸 밖으로 보이지 않게 */
+  background: var(--deep);
+  border: 4px solid var(--navy);
+  border-radius: 10px;
+  padding: 8px;
+}
+
+#map {
+  height: 520px; /* Leaflet 지도는 높이를 꼭 정해줘야 보임! */
+  border: 3px solid var(--navy);
+  border-radius: 6px;
+  background: #13235c;
+}
+
+.hint {
+  margin: 8px 4px 0;
+  font-size: 13px;
+  color: var(--cream);
+}
+
+/* 지도 오른쪽 위에 떠 있는 목격 수 계기판 */
+.counter {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 1000; /* 지도보다 위에 보이도록 */
+  background: #1e3a2a;
+  color: #8dff9e;
+  border: 3px solid var(--navy);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-family: "GalmuriMono11", monospace;
+  font-size: 14px;
+  box-shadow: 0 3px 0 var(--navy);
+}
+
+/* ----- 알림 배너 -----
+   평소에는 지도 위쪽 바깥(-120px)에 숨어 있다가
+   .show 클래스가 붙으면 아래로 내려옴 */
+.alert-banner {
+  position: absolute;
+  top: -120px;              /* 숨어 있는 위치 */
+  left: 50%;
+  transform: translateX(-50%); /* 가운데 정렬 */
+  z-index: 1001;            /* 지도와 계기판보다 위에 */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--orange);
+  border: 4px solid var(--navy);
+  border-radius: 8px;
+  box-shadow: 0 5px 0 var(--navy);
+  padding: 8px 16px;
+  white-space: nowrap;
+  /* top 값이 바뀔 때 0.3초 동안 움직이기. steps(4) 로 '뚝뚝' 끊겨서 픽셀 게임처럼 */
+  transition: top 0.3s steps(4);
+}
+
+.alert-banner.show {
+  top: 64px; /* 보이는 위치 (목격 수 계기판 아래) */
+}
+
+.banner-eyes {
+  font-size: 26px;
+  background: var(--salmon);
+  border: 3px solid var(--navy);
+  border-radius: 50%;
+  padding: 2px 6px;
+  animation: blink 0.6s steps(2) infinite; /* 깜빡깜빡 */
+}
+
+.banner-title {
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.banner-place {
+  font-size: 12px;
+}
+
+@keyframes blink {
+  50% { opacity: 0.3; }
+}
+
+/* 말풍선 안의 "나도 봤어요" 버튼 */
+.seen-btn {
+  margin-top: 8px;
+  width: 100%;
+}
+
+.seen-btn:disabled {
+  cursor: default;
+  transform: none;
+}
+
+/* ----- 7. 마커를 누르면 나오는 Google 지도 말풍선 꾸미기 -----
+   .gm-style-iw-c 는 Google 이 정해둔 말풍선 이름(클래스)이에요 */
+.gm-style .gm-style-iw-c {
+  background: var(--cream);
+  border: 3px solid var(--navy);
+  border-radius: 8px;
+  box-shadow: 0 4px 0 var(--navy);
+}
+
+/* 말풍선 안쪽 배경도 크림색으로 */
+.gm-style .gm-style-iw-d {
+  background: var(--cream);
+  overflow: auto !important;
+}
+
+/* 말풍선 아래 뾰족한 꼬리 색 맞추기 */
+.gm-style .gm-style-iw-tc::after {
+  background: var(--cream);
+}
+
+.popup {
+  font-family: "Galmuri11", monospace;
+  color: var(--navy);
+  max-width: 240px;
+}
+
+.popup h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.popup .date {
+  color: #c2410c;
+  font-size: 12px;
+}
+
+.popup p {
+  margin: 6px 0;
+}
+
+.popup img {
+  width: 100%;
+  border: 2px solid var(--navy);
+  border-radius: 4px;
+  image-rendering: pixelated;
+}
+
+/* ----- 8. 오른쪽 패널(폼, 게시판) ----- */
+.panel {
+  background: var(--deep);
+  border: 4px solid var(--navy);
+  border-radius: 10px;
+  padding: 16px;
+  color: var(--cream);
+}
+
+.panel-title {
+  margin: 0 0 12px;
+  font-size: 18px;
+  display: inline-block;
+  background: var(--orange);
+  color: var(--navy);
+  padding: 4px 12px;
+  border: 3px solid var(--navy);
+  border-radius: 6px;
+}
+
+label {
+  display: block;
+  margin: 12px 0 4px;
+  font-size: 13px;
+}
+
+input,
+textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 14px;
+  padding: 8px;
+  background: var(--cream);
+  color: var(--navy);
+  border: 3px solid var(--navy);
+  border-radius: 4px;
+  resize: vertical;
+}
+
+input[readonly] {
+  background: #c9d6ff;
+}
+
+/* 사진 미리보기 (src 가 생기기 전에는 숨김) */
+.preview {
+  display: none;
+  width: 100%;
+  margin-top: 8px;
+  border: 3px solid var(--navy);
+  border-radius: 4px;
+}
+
+/* ----- 9. 커뮤니티 게시글 ----- */
+.post {
+  background: var(--cream);
+  color: var(--navy);
+  border: 3px solid var(--navy);
+  border-radius: 8px;
+  box-shadow: 0 4px 0 var(--navy);
+  padding: 12px;
+  margin-bottom: 16px;
+}
+
+.post h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.post .meta {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.post .body {
+  margin: 10px 0;
+  white-space: pre-wrap; /* 사용자가 친 줄바꿈을 그대로 보여줌 */
+  line-height: 1.6;
+}
+
+.comments {
+  border-top: 2px dashed var(--navy);
+  padding-top: 8px;
+}
+
+.comment {
+  font-size: 13px;
+  padding: 4px 0;
+}
+
+.comment b {
+  color: #c2410c;
+}
+
+/* 댓글 입력줄: 입력칸과 버튼을 가로로 */
+.comment-form {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.comment-form input {
+  padding: 4px 6px;
+  font-size: 13px;
+  border-width: 2px;
+}
+
+.comment-form .nick {
+  width: 30%;
+}
+
+.empty {
+  color: var(--cream);
+  text-align: center;
+  padding: 30px 0;
+}
+
+/* ----- 10. 맨 아래 ----- */
+.footer {
+  text-align: center;
+  color: #8aa3e6;
+  font-size: 12px;
+  padding: 16px;
+}
