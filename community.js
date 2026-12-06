@@ -61,7 +61,7 @@ function saveLocal() {
 
 function loadPosts() {
   // (1) 시트 연결 안 함 → localStorage 에서 꺼내기
-  if (SCRIPT_URL === "") {
+  if (SCRIPT_URL === "https://script.google.com/macros/s/AKfycbzSXXK9Y1KjKdB45sYwsgdm_1yR-MN4Qi7lLIAH2LdO6ZEZbR7HVkFy7jyHqz5_iGuC/exec") {
     posts = JSON.parse(localStorage.getItem("posts"));
     if (posts === null) {
       // 처음이라 저장된 게 없으면 예시 글 하나로 시작
@@ -106,7 +106,7 @@ function loadPosts() {
 
 function sendItem(item) {
   // (1) localStorage 모드: 배열에 직접 넣고 저장
-  if (SCRIPT_URL === "") {
+  if (SCRIPT_URL === "https://script.google.com/macros/s/AKfycbzSXXK9Y1KjKdB45sYwsgdm_1yR-MN4Qi7lLIAH2LdO6ZEZbR7HVkFy7jyHqz5_iGuC/exec") {
     if (item.type === "post") {
       posts.push({
         id: String(Date.now()), // 지금 시각(밀리초)을 id 로 쓰면 겹치지 않음
